@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yatin Hsu - 3D Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600&display=swap");
+:root{--bg:#FBF8F6;--surface:#FFFFFF;--text:#3B3437;--muted:#655B60;--line:#EEE5E8;--rose:#B03F68;--rose-d:#9A3359;--rose-s:#F8DDE6;--r:16px;--r-lg:24px;--sh:0 1px 2px rgba(80,50,62,.06),0 4px 14px rgba(80,50,62,.07);--sh-h:0 2px 4px rgba(80,50,62,.06),0 12px 28px rgba(80,50,62,.12);--ease:cubic-bezier(.2,.7,.3,1);--head:"Nunito",system-ui,sans-serif;--body:"Nunito Sans",system-ui,sans-serif}
+*,*:before,*:after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.7 var(--body);min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:8px}
+img{max-width:100%}
+main{flex:1;width:100%;padding:40px 5vw 64px}
+.head{text-align:center;margin:0 auto 32px}
+.head h1{font:800 clamp(30px,4.5vw,44px)/1.2 var(--head);letter-spacing:-.01em;margin:0}
+.head p{margin:6px 0 0;color:var(--muted);font-weight:600}
+.head:after{content:"";display:block;width:44px;height:5px;margin:16px auto 0;border-radius:99px;background:linear-gradient(90deg,#F3B8CB,#C9C1F0,#A9D8C3)}
+.vid{max-width:1100px;margin:0 auto 56px;padding:0}
+.vbox{position:relative;width:100%;aspect-ratio:16/9;background:#EFE9EC;border:0;padding:0;display:block;cursor:pointer;overflow:hidden;border-radius:var(--r-lg);box-shadow:var(--sh);isolation:isolate;transition:box-shadow .25s}
+.vbox img,.vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.vbox img{transition:transform .5s var(--ease)}
+.vbox:hover{box-shadow:var(--sh-h)}
+.vbox:hover img{transform:scale(1.03)}
+.vbox .play{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;background:rgba(255,255,255,.92);border-radius:50%;box-shadow:0 6px 20px rgba(40,20,30,.22);transition:transform .25s var(--ease)}
+.vbox .play:after{content:"";position:absolute;left:27px;top:22px;border-left:19px solid var(--rose);border-top:12px solid transparent;border-bottom:12px solid transparent}
+.vbox:hover .play{transform:scale(1.08)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:1600px;margin:0 auto}
+.grid a{display:block;aspect-ratio:16/9;background:#111;border-radius:var(--r);overflow:hidden;isolation:isolate;box-shadow:var(--sh);transition:box-shadow .25s}
+.grid img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease),filter .3s}
+.grid a:hover{box-shadow:var(--sh-h)}
+.grid a:hover img{transform:scale(1.03);filter:brightness(1.05)}
+footer{padding:28px 5vw;text-align:center;font:600 13px/1.5 var(--body);color:var(--muted);border-top:1px solid var(--line);background:var(--surface)}
+#lb{position:fixed;inset:0;background:rgba(30,24,27,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:50}
+#lb.open{display:flex}
+#lb img{max-width:min(92vw,1600px);max-height:86vh;object-fit:contain;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#lb button{position:absolute;display:flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0 0 4px;background:rgba(255,255,255,.92);border:0;border-radius:50%;color:var(--text);font:400 30px/1 var(--body);cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+#lb button:hover{background:#fff;color:var(--rose)}
+#lb .x{top:16px;right:16px}
+#lb .p,#lb .n{top:calc(50% - 24px);font-size:0;padding:0}
+#lb .p:before,#lb .n:before{content:"";width:11px;height:11px;border:solid currentColor;border-width:0 0 2.5px 2.5px;border-radius:1px}
+#lb .p:before{transform:translateX(2px) rotate(45deg)}
+#lb .n:before{transform:translateX(-2px) rotate(-135deg)}
+#lb .p{left:16px}
+#lb .n{right:16px}
+#lb .cap{display:none}
+@media (min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:16px}}
+@media (min-width:1100px){.grid{grid-template-columns:repeat(4,1fr);gap:18px}}
+@media (max-width:640px){main{padding:28px 5vw 48px}#lb .p,#lb .n{top:auto;bottom:16px}#lb .p{left:calc(50% - 60px)}#lb .n{right:calc(50% - 60px)}}
+@media (hover:none){.grid a:hover img,.vbox:hover img{transform:none}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important}.grid a:hover img,.vbox:hover img,.vbox:hover .play{transform:none}}
+</style></head>
+<body><main><header class="head"><h1>Yatin Hsu</h1><p>3D Animator</p></header>
+<figure class="vid"><button class="vbox" type="button" data-id="-Heibs4w9so" aria-label="Play: Showreel"><img src="https://i.ytimg.com/vi/-Heibs4w9so/sddefault.jpg" alt="Showreel"><span class="play"></span></button></figure>
+<div class="grid">
+<a href="images/full/01-sa1-2.jpg"><img src="images/thumb/01-sa1-2.jpg" width="800" height="450" decoding="async" alt=""></a>
+<a href="images/full/02-sa2-2.jpg"><img src="images/thumb/02-sa2-2.jpg" width="800" height="450" decoding="async" alt=""></a>
+<a href="images/full/03-sa3.jpg"><img src="images/thumb/03-sa3.jpg" width="800" height="450" decoding="async" alt=""></a>
+<a href="images/full/04-dutch1.jpg"><img src="images/thumb/04-dutch1.jpg" width="800" height="450" decoding="async" alt=""></a>
+<a href="images/full/05-dutch02.jpg"><img src="images/thumb/05-dutch02.jpg" width="800" height="450" loading="lazy" decoding="async" alt=""></a>
+<a href="images/full/06-sk-01.jpg"><img src="images/thumb/06-sk-01.jpg" width="800" height="450" loading="lazy" decoding="async" alt=""></a>
+<a href="images/full/07-sface.jpg"><img src="images/thumb/07-sface.jpg" width="800" height="450" loading="lazy" decoding="async" alt=""></a>
+<a href="images/full/08-08.jpg"><img src="images/thumb/08-08.jpg" width="800" height="450" loading="lazy" decoding="async" alt=""></a>
+<a href="images/full/09-09.jpg"><img src="images/thumb/09-09.jpg" width="800" height="450" loading="lazy" decoding="async" alt=""></a>
+<a href="images/full/10-10.jpg"><img src="images/thumb/10-10.jpg" width="800" height="450" loading="lazy" decoding="async" alt=""></a>
+<a href="images/full/11-td-01.jpg"><img src="images/thumb/11-td-01.jpg" width="800" height="450" loading="lazy" decoding="async" alt=""></a>
+<a href="images/full/12-td-02.jpg"><img src="images/thumb/12-td-02.jpg" width="800" height="450" loading="lazy" decoding="async" alt=""></a>
+<a href="images/full/13-td-03.jpg"><img src="images/thumb/13-td-03.jpg" width="800" height="450" loading="lazy" decoding="async" alt=""></a>
+<a href="images/full/14-07.jpg"><img src="images/thumb/14-07.jpg" width="800" height="450" loading="lazy" decoding="async" alt=""></a>
+<a href="images/full/15-px.jpg"><img src="images/thumb/15-px.jpg" width="800" height="450" loading="lazy" decoding="async" alt=""></a>
+<a href="images/full/16-03.jpg"><img src="images/thumb/16-03.jpg" width="800" height="450" loading="lazy" decoding="async" alt=""></a>
+<a href="images/full/17-02.jpg"><img src="images/thumb/17-02.jpg" width="800" height="450" loading="lazy" decoding="async" alt=""></a>
+<a href="images/full/18-01.jpg"><img src="images/thumb/18-01.jpg" width="800" height="450" loading="lazy" decoding="async" alt=""></a>
+<a href="images/full/19-11.jpg"><img src="images/thumb/19-11.jpg" width="800" height="450" loading="lazy" decoding="async" alt=""></a>
+</div></main><footer>&copy; Yatin Hsu</footer>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-switch a');if(!a)return;
+var m=(a.getAttribute('href')||'').match(/(?:^|\/)(en|zh|ja)\//);if(m){try{localStorage.setItem('lang',m[1]);}catch(x){}}});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.vbox');if(!b)return;
+var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-id')+'?autoplay=1&rel=0';
+f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.title=b.getAttribute('aria-label')||'';
+var p=document.createElement('div');p.className='vbox';p.appendChild(f);b.parentNode.replaceChild(p,b);});
+(function(){
+var links=[].slice.call(document.querySelectorAll('.grid a'));if(!links.length)return;
+var lb=document.createElement('div');lb.id='lb';lb.setAttribute('role','dialog');
+var d=document.body.dataset;
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
+lb.innerHTML='<button class="x" aria-label="'+esc(d.lbClose||'Close')+'">&times;</button><button class="p" aria-label="'+esc(d.lbPrev||'Previous')+'">&#8249;</button><img alt=""><button class="n" aria-label="'+esc(d.lbNext||'Next')+'">&#8250;</button><div class="cap"></div>';
+document.body.appendChild(lb);
+var im=lb.querySelector('img'),cap=lb.querySelector('.cap'),i=0;
+function show(k){i=(k+links.length)%links.length;im.src=links[i].href;im.alt=links[i].getAttribute('data-t')||'';cap.textContent=links[i].getAttribute('data-t')||'';
+var nx=links[(i+1)%links.length].href;(new Image()).src=nx;}
+function open(k){show(k);lb.classList.add('open');document.body.style.overflow='hidden';}
+function close(){lb.classList.remove('open');document.body.style.overflow='';im.removeAttribute('src');}
+links.forEach(function(a,k){a.addEventListener('click',function(e){e.preventDefault();open(k);});});
+lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('x'))close();
+else if(e.target.classList.contains('p'))show(i-1);else if(e.target.classList.contains('n'))show(i+1);});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;
+if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(i-1);else if(e.key==='ArrowRight')show(i+1);});
+var sx=0;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;});
+lb.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(i+(d<0?1:-1));});
+})();
+</script></body></html>
